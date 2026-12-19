@@ -178,34 +178,11 @@
             background: rgba(0,0,0,0.85); z-index: 10000; backdrop-filter: blur(5px);
         }
 
-        /* --- KURALLAR POPUP CSS --- */
-        #rulesModal {
-            display: flex; position: fixed; z-index: 10005; top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(0, 0, 0, 0.95); align-items: center; justify-content: center; backdrop-filter: blur(5px);
+        /* --- KAR YAĞMA EFEKTİ --- */
+        #snowCanvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9998;
         }
-        .rules-content {
-            background-color: var(--bg-dark); border: 2px dashed var(--neon-green);
-            box-shadow: 0 0 40px rgba(46, 204, 64, 0.3); padding: 40px; text-align: left;
-            position: relative; max-width: 90%; width: 600px;
-            z-index: 10006; 
-            pointer-events: auto; 
-        }
-        .rules-content h2 { text-align: center; border-bottom: 1px dashed var(--neon-green); padding-bottom: 15px; margin-top: 0;}
-        .rules-list { list-style-type: none; padding-left: 0; margin-bottom: 30px; font-size: 1.1em; line-height: 1.6;}
-        .rules-list li { margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; }
-        .rules-list li::before { content: ">_"; color: var(--neon-green); font-weight: bold; }
-        
-        .accept-btn {
-            display: block; width: 100%; background: #222; color: #555;
-            border: 1px solid #555; padding: 12px; font-family: 'Courier New', Courier, monospace; 
-            font-size: 1.2em; font-weight: bold; cursor: not-allowed; transition: 0.3s; border-radius: 5px;
-            text-align: center; position: relative; z-index: 10007;
-        }
-        .accept-btn.active {
-            background: #000; color: var(--neon-green); 
-            border-color: var(--neon-green); cursor: pointer;
-        }
-        .accept-btn.active:hover { background: var(--neon-green); color: #000; box-shadow: 0 0 15px var(--neon-green); }
 
         /* --- MOBİL UYUMLULUK DÜZENLEMELERİ --- */
         @media (max-width: 900px) {
@@ -229,31 +206,14 @@
             #docModal iframe { width: 95%; height: 85%; margin-top: 60px; }
             .text-container { width: 90%; height: 80%; margin-top: 60px; padding-top: 50px; }
             #lightbox img { margin-top: 60px; }
-            .rules-content { padding: 20px; font-size: 0.9em; }
         }
     </style>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-twilight.min.css" rel="stylesheet" />
 </head>
 <body>
 
-    <audio id="successAudio" src="ses.mp3" preload="auto"></audio>
-
-    <!-- KURALLAR POPUP'I VE GERİ SAYIM BUTONU -->
-    <div id="rulesModal">
-        <div class="rules-content">
-            <h2>>_ Dur kardeşim geçme</h2>
-            <ul class="rules-list">
-                <li>Burası arşiv sitesi atılan herşey burada.</li>
-                <li>Lütfen bir daha Wp'de "yok bu slayt nerde, Şunu bi atarmısınız" demeyin.</li>
-                <li>Zaten grubun içerisine baksan bulucan.</li>
-                <li>5 msj yukarıda hali hazırda sorulan soruları sorana bişi demiyorum zaten (Doktor kendi haline bırakın dedi).</li>
-                <li>Notlar nerde diyelere bana vahi ile inmiyor gruba ne atılırsa o.</li>
-                <li>Çan var bide bizde çıkıcak soruyu atarız ama gerekli notu atmayız 🪳</li>
-                <li>Arşivi sürekli apaylaştığından dolayı sizler adına özel teşekürler Seyfullah &lt;3</li>
-            </ul>
-            <button id="acceptBtn" class="accept-btn" disabled onclick="closeRules()">[ OKUMAN İÇİN BEKLENİYOR... 10 ]</button>
-        </div>
-    </div>
+    <!-- KAR YAĞMA EFEKTİ -->
+    <canvas id="snowCanvas"></canvas>
 
     <!-- Mobilde Çıkacak Arama Butonu ve Siyah Arkaplan -->
     <div id="searchOverlay" onclick="toggleMobileSearch()"></div>
@@ -264,9 +224,9 @@
             <div class="panel search-panel">
                 <input type="text" id="searchInput" class="search-box" placeholder=">_ KLASÖR ARA...">
             </div>
-            <!-- SOL REKLAM PANELLERİ (Z Klasörü) -->
-            <div class="panel ad-panel" style="padding: 10px;"><div class="ad-slot"><img src="Z/1.png" alt=""></div></div>
-            <div class="panel ad-panel" style="padding: 10px;"><div class="ad-slot"><img src="Z/2.jpeg" alt=""></div></div>
+            <!-- DÜZELTME: Z klasöründeki sağ panel resimlerinin kodu güncellendi -->
+            <div class="panel ad-panel" style="padding: 10px;"><div class="ad-slot"><img src="Z/114.png" alt=""></div></div>
+            <div class="panel ad-panel" style="padding: 10px;"><div class="ad-slot"><img src="Z/111.jpg" alt=""></div></div>
         </div>
 
         <div class="panel main-content">
@@ -640,9 +600,8 @@
 
         <div class="sidebar">
             <div class="panel"><div class="status-box">[ He He He ]</div></div>
-            <!-- SAĞ REKLAM PANELLERİ (Z Klasörü) -->
-            <div class="panel" style="padding: 10px;"><div class="ad-slot"><img src="Z/pet_1792844473531_p8_f0_s0_g1_a3_z12.jpg" alt=""></div></div>
-            <div class="panel" style="padding: 10px;"><div class="ad-slot"><img src="Z/pet_1793022808308_p0_f0_s0_g1_a3_z0.jpg" alt=""></div></div>
+            <div class="panel" style="padding: 10px;"><div class="ad-slot"><img src="Z/112.jpg" alt=""></div></div>
+            <div class="panel" style="padding: 10px;"><div class="ad-slot"><img src="Z/113.png" alt=""></div></div>
         </div>
     </div>
 
@@ -670,38 +629,53 @@
     </div>
 
     <script>
-        // --- GERİ SAYIM VE KURALLAR POPUP'INI KAPATMA FONKSİYONU ---
-        let timeLeft = 10;
-        const acceptBtn = document.getElementById("acceptBtn");
-        const rulesModal = document.getElementById("rulesModal");
-        const successAudio = document.getElementById("successAudio"); 
+        // --- KAR YAĞMA EFEKTİ ---
+        (function() {
+            const canvas = document.getElementById('snowCanvas');
+            const ctx = canvas.getContext('2d');
+            let w, h, flakes = [];
 
-        const countdown = setInterval(function() {
-            timeLeft--;
-            if (timeLeft > 0) {
-                acceptBtn.innerText = `[ OKUMAN İÇİN BEKLENİYOR... ${timeLeft} ]`;
-            } else {
-                clearInterval(countdown);
-                acceptBtn.innerText = "[ ANLADIM, GEÇ ]";
-                acceptBtn.disabled = false;
-                acceptBtn.classList.add("active"); 
+            function resize() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+                const count = Math.min(200, Math.floor(w * h / 9000));
+                while (flakes.length < count) flakes.push(makeFlake(true));
+                flakes.length = count;
             }
-        }, 1000); 
 
-        function closeRules() {
-            if (!acceptBtn.disabled) { 
-                rulesModal.style.display = 'none';
-                document.body.style.overflow = 'auto'; 
-                
-                setTimeout(function() {
-                   successAudio.play().catch(e => console.log("Otomatik ses çalma engellendi: " + e));
-                }, 500); 
+            function makeFlake(randomY) {
+                return {
+                    x: Math.random() * w,
+                    y: randomY ? Math.random() * h : -10,
+                    r: Math.random() * 2.5 + 0.8,
+                    speed: Math.random() * 1 + 0.4,
+                    drift: Math.random() * 0.6 - 0.3,
+                    phase: Math.random() * Math.PI * 2,
+                    alpha: Math.random() * 0.5 + 0.5
+                };
             }
-        }
-        
-        if (rulesModal.style.display !== 'none') {
-            document.body.style.overflow = 'hidden';
-        }
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                for (const f of flakes) {
+                    f.phase += 0.01;
+                    f.y += f.speed;
+                    f.x += f.drift + Math.sin(f.phase) * 0.4;
+                    if (f.y > h + 5) Object.assign(f, makeFlake(false));
+                    if (f.x > w + 5) f.x = -5;
+                    if (f.x < -5) f.x = w + 5;
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+                    ctx.fill();
+                }
+                requestAnimationFrame(draw);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            draw();
+        })();
 
         // --- MOBİL ARAMA POP-UP FONKSİYONU ---
         function toggleMobileSearch() {
